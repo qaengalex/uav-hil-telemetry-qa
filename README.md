@@ -1,3 +1,5 @@
+[![UAV HIL Telemetry CI](https://github.com/qaengalex/uav-hil-telemetry-qa/actions/workflows/ci-tests.yml/badge.svg)](https://github.com/qaengalex/uav-hil-telemetry-qa/actions/workflows/ci-tests.yml)
+
 # UAV Hardware-in-the-Loop (HIL) Telemetry QA Bench
 
 Automated hardware and telemetry verification framework for embedded UAV systems based on **ESP32**, **BMP280** (I2C barometric sensor), and **Python (`pytest` + `pyserial`)**.
