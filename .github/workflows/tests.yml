@@ -19,15 +19,16 @@ jobs:
       with:
         python-version: '3.10'
 
-    - name: Install dependencies
+    - name: Install dependencies and socat
       run: |
+        sudo apt-get update && sudo apt-get install -y socat
         python -m pip install --upgrade pip
         pip install pytest pytest-html pyserial
 
-    - name: Run HIL Tests with Emulator
+    - name: Run HIL Tests with Mock Drone Emulator
       run: |
-        python emulator/drone_emulator.py > emulator.log 2>&1 &
-        sleep 2
-        PORT=$(grep -o '/dev/pts/[0-9]*' emulator.log | head -n 1)
-        echo "Detected virtual port: $PORT"
-        pytest -v --port=$PORT --html=reports/report.html --self-contained-html
+        socat -d -d pty,raw,echo=0,link=/tmp/ttyV0 pty,raw,echo=0,link=/tmp/ttyV1 &
+        sleep 1
+        python3 utils/mock_drone.py /tmp/ttyV0 &
+        sleep 1
+        pytest -v --port=/tmp/ttyV1 --html=reports/report.html --self-contained-html
