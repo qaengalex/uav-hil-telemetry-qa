@@ -1,4 +1,4 @@
-# 🛸 UAV HIL Telemetry QA Bench
+[![HIL Telemetry QA Tests](https://github.com/qaengalex/uav-hil-telemetry-qa/actions/workflows/tests.yml/badge.svg)](https://github.com/qaengalex/uav-hil-telemetry-qa/actions/workflows/tests.yml)# 🛸 UAV HIL Telemetry QA Bench
 
 [![HIL Telemetry QA Tests]([suspicious link removed])]([suspicious link removed])
 
