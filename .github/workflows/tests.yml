@@ -1,0 +1,33 @@
+name: HIL Telemetry QA Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.10'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install pytest pytest-html pyserial
+
+    - name: Run HIL Tests with Emulator
+      run: |
+        python emulator/drone_emulator.py > emulator.log 2>&1 &
+        sleep 2
+        PORT=$(grep -o '/dev/pts/[0-9]*' emulator.log | head -n 1)
+        echo "Detected virtual port: $PORT"
+        pytest -v --port=$PORT --html=reports/report.html --self-contained-html
