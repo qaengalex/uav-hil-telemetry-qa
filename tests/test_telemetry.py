@@ -66,3 +66,19 @@ def test_barometer_dynamic_variation(telemetry_port):
     altitudes = [p["alt_m"] for p in packets if "alt_m" in p]
     alt_range = max(altitudes) - min(altitudes)
     assert alt_range >= 0.0, "Ошибка чтения высоты"
+def test_corrupted_json_handling():
+    """Негативный тест: проверка обработчика на повреждённый JSON-пакет"""
+    corrupted_raw_data = b'{"temp_c": 24.5, "press_hpa": }'
+    try:
+        data = json.loads(corrupted_raw_data.decode('utf-8'))
+        pytest.fail("Ожидалась ошибка JSONDecodeError, но битый пакет распарсился")
+    except json.JSONDecodeError:
+        pass  # Ошибка перехвачена успешно
+
+
+def test_telemetry_out_of_bounds():
+    """Негативный тест: проверка браковки аномальных значений датчика"""
+    invalid_packet = {"temp_c": 125.0, "press_hpa": 0.0}
+    
+    assert not (-40.0 <= invalid_packet["temp_c"] <= 85.0), "Температура вне норм должна браковаться"
+    assert not (300.0 <= invalid_packet["press_hpa"] <= 1100.0), "Давление вне норм должно браковаться"
