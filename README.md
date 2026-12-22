@@ -1,11 +1,8 @@
-![tests](https://img.shields.io/badge/tests-6%20passed-brightgreen)
+![tests](https://img.shields.io/badge/tests-6%20passed-brightgreen) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![pytest](https://img.shields.io/badge/framework-pytest-orange)
+
 
 # UAV HIL Telemetry QA Framework
 
-![Build Status]([suspicious link removed])
-![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
-![Framework]([suspicious link removed])
-![Hardware]([suspicious link removed])
 
 Hardware-in-the-Loop (HIL) automated quality assurance framework for validating embedded UAV telemetry streams, barometric sensor readings, and protocol resilience over UART/I2C interfaces.
 
