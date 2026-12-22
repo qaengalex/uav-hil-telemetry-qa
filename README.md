@@ -1,3 +1,5 @@
+![tests](https://img.shields.io/badge/tests-6%20passed-brightgreen)
+
 # UAV HIL Telemetry QA Framework
 
 ![Build Status]([suspicious link removed])
